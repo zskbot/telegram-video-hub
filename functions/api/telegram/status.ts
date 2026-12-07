@@ -1,5 +1,5 @@
 interface Env { TELEGRAM_BOT_TOKEN?: string }
-export const onRequestGet: PagesFunction<Env> = async ({ env }) => {
+export const onRequestGet = async ({ env }: { env: Env }) => {
   if (!env.TELEGRAM_BOT_TOKEN) return Response.json({ configured: false, error: "TELEGRAM_BOT_TOKEN is not configured." }, { status: 200 });
   const base = "https://api.telegram.org/bot" + env.TELEGRAM_BOT_TOKEN;
   try {
